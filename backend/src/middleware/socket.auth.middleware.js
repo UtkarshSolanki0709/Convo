@@ -4,7 +4,10 @@ import { ENV } from "../lib/env.js";
 
 export const socketAuthMiddleware=async(socket,next)=>{
     try {
-        const token=socket.handshake.headers.cookie?.split("; ").find((row)=>row.startsWith("jwt="))?.split("=")[1];
+        let token=socket.handshake.headers.cookie?.split("; ").find((row)=>row.startsWith("jwt="))?.split("=")[1];
+        if(!token){
+            token = socket.handshake.auth?.token || socket.handshake.query?.token;
+        }
         if(!token){
             console.log("Socket Connection Rejected:No Token Provided");
             return next(new Error("Authentication error"));
