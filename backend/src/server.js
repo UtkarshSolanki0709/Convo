@@ -3,6 +3,7 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import authRoutes from "./routes/auth.route.js";
 import healthRoutes from "./routes/health.route.js";
+import keepaliveRoutes from "./routes/keepalive.route.js";
 import messageRoutes from "./routes/message.routes.js";
 import path from "path";
 import { connectDB } from "./lib/db.js";
@@ -19,6 +20,7 @@ app.use(express.urlencoded({ extended: true, limit: "10mb" }));
 app.use(cookieParser());
 
 app.use("/api/health", healthRoutes);
+app.use("/api/keepalive", keepaliveRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/messages", messageRoutes);
 
